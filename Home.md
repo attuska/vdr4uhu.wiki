@@ -172,40 +172,39 @@ A vdrctl programocskával lehet a /etc/vdr/conf.d alatti linkeket létrehozatni,
 A vdrctl paraméter nélkül kilistázza a pluginokat és állapotukat, szépen színesen.
 Az enabled zöld, a disabled piros, a static fekete színű.
 
-> attila:~$ vdrctl
-PLUGIN                STATE
-chanman               enabled
-channellists          enabled
-dvbapi                enabled
-dvbsddevice           disabled
-dvd                   disabled
-epgfixer              disabled
-femon                 enabled
-hello                 disabled
-live                  disabled
-osdteletext           enabled
-pictures              disabled
-rcu                   disabled
-remote                disabled
-sc                   disabled
-screenshot            disabled
-skinelchi             disabled
-skinenigmang          disabled
-skinflat              disabled
-skinflatplus          disabled
-skinnopacity          enabled
-skinsoppalusikka      disabled
-softhddevice          enabled
-streamdev-server      disabled
-text2skin             disabled
-tvguide               disabled
-vdr                   static
-wirbelscan            disabled
-xine                  disabled
-xineliboutput         disabled
-xvdr                  disabled
-zappilot              enabled
-attila:~$
+
+* PLUGIN                STATE
+* chanman               enabled
+* channellists          enabled
+* dvbapi                enabled
+* dvbsddevice           disabled
+* dvd                   disabled
+* epgfixer              disabled
+* femon                 enabled
+* hello                 disabled
+* live                  disabled
+* osdteletext           enabled
+* pictures              disabled
+* rcu                   disabled
+* remote                disabled
+* sc                   disabled
+* screenshot            disabled
+* skinelchi             disabled
+* skinenigmang          disabled
+* skinflat              disabled
+* skinflatplus          disabled
+* skinnopacity          enabled
+* skinsoppalusikka      disabled
+* softhddevice          enabled
+* streamdev-server      disabled
+* text2skin             disabled
+* tvguide               disabled
+* vdr                   static
+* wirbelscan            disabled
+* xine                  disabled
+* xineliboutput         disabled
+* xvdr                  disabled
+* zappilot              enabled
 
 A vdrctl --help segítséget ad a használatához.
 ****
