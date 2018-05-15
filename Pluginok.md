@@ -19,9 +19,8 @@ Megjelenítő pluginok
 
 vdr-softhddevice: ffmpeg alapú truecolor  
 vdr-xineliboutput: xine-lib alapú  
-vdr-xine: xine-ui -t használó  
-_Csak DVB eszközzel, ennek híján csak a xineliboutputtal indul_
-skincurses: csak karakteres terminált használó és a kezelő felületet megjelenítő__
+vdr-xine: xine-ui -t használó _Csak DVB eszközzel, ennek híján csak a xineliboutputtal indul_  
+skincurses: csak karakteres terminált használó és a kezelő felületet megjelenítő  
 _Csak DVB eszközzel, ennek híján csak a xineliboutputtal indul_
 
 Kódolt adók vételét elősegítő pluginok
