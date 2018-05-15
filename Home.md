@@ -18,20 +18,6 @@ A vdr indítására több lehetőségünk is van.
 
 2. Van egy másik is, a vdr-szkriptes, mely az eddig megszokott módon a /usr/bin/vdrlaunch nevű indítót indítja, mely a /usr/share/vdr/vdrstart szkriptet másolja be először a /etc/vdr könyvtárba, ha az ott nem lenne és azzal indítja a vdr-t, az abban általunk szerkeszthető paraméterekkel. Ezt a kettes módot nem likvidáltam, mert nagyobb így a szabadság fok.
 
-UHU 3 (UBK)-tól kezdve a hivatalos UHU kiadásokhoz képest pár pluginunk új nevet kapott:
-
-vdr-sc -> vdr-plugin-sc  
-vdr-channellist -> vdr-plugin-channellists  
-vdr-dvd ->vdr-plugin-dvd  
-vdr-chanman -> vdr-plugin-chanman  
-vdr-skinenigmang -> vdr-plugin-skinenigmang  
-vdr-streamdev -> vdr-plugin-streamdev  
-vdr-text2skin -> vdr-plugin-text2skin  
-vdr-zappilot -> vdr-plugin-zappilot  
-
-_Az újak valamennyien helyettesítik a régit, leszedik feltelepülésük előtt a régieket._
-
-
 A vdr feltelepítésekor ezeket az alap (példa) konfigurációs fájlokat szállítja:
 
 /etc/vdr/conf.d/01-vdr.conf  
