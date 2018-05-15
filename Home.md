@@ -10,7 +10,7 @@ A **/var/vdr/video** a videó felvételek mappája.
 A **/etc/vdr** a fő konfigurációs mappa.  
 A **/etc/vdr/plugins** a pluginok konfigurációs mappája.  
 A **/etc/vdr/conf.d** a vdr működését alapvetően definiáló mappa.  
-_Az ebben lévő tetszőleges nevű fájlokat a vdr csak akkor olvassa, ha nem volt indításakor parancssori kiegészítés. ABC rendben olvassa őket soronként és parancssor kiegészítésként értelmezi és használja őket. A # kezdetű sorokat figyelmen kívül hagyja. Az első sorban szereplő **[pluginnév]** hatására betölti a plugint, a fájlban szereplő többi sorban leírt cuccokat meg az illető pluginnak fogja átadni paraméterként. Ha az első sorban **[vdr]** szerepel, akkor ez nem plugin, hanem magának a vdr -nek szól. Az ebben a könyvtárban lévő és a pluginok feltelepítésekor szállított fájlokat tehát meg kell szerkesztgetnünk a kívánt vdr konfigurációnk szerint._
+_Az ebben lévő tetszőleges nevű fájlokat a vdr csak akkor olvassa, ha nem volt indításakor parancssori kiegészítés. ABC rendben soronként olvassa őket és parancssor kiegészítésként értelmezi és használja őket. A # kezdetű sorokat figyelmen kívül hagyja. Az első sorban szereplő **[pluginnév]** hatására betölti a plugint, a fájlban szereplő többi sorban leírt cuccokat meg az illető pluginnak fogja átadni paraméterként. Ha az első sorban **[vdr]** szerepel, akkor ez nem plugin, hanem magának a vdr -nek szól. Az ebben a könyvtárban lévő és a pluginok feltelepítésekor szállított fájlokat tehát meg kell szerkesztgetnünk a kívánt vdr konfigurációnk szerint._
 
 A vdr indítására több lehetőségünk is van.
 
@@ -29,8 +29,7 @@ vdr-streamdev -> vdr-plugin-streamdev
 vdr-text2skin -> vdr-plugin-text2skin  
 vdr-zappilot -> vdr-plugin-zappilot  
 
-_Az újak valamennyien helyettesítik a régit, tehát ütköznek e régivel, de ez nem is baj, hisz úgysem lehet az API változás miatt a régieket használni._
-_Tehát természetes, hogy az újak leszedik feltelepülésük előtt a régieket._
+_Az újak valamennyien helyettesítik a régit, leszedik feltelepülésük előtt a régieket._
 
 
 A vdr feltelepítésekor ezeket az alap (példa) konfigurációs fájlokat szállítja:
@@ -173,7 +172,7 @@ Az enabled zöld, a disabled piros, a static fekete színű.
 * pictures              disabled
 * rcu                   disabled
 * remote                disabled
-* sc                   disabled
+* sc                    disabled
 * screenshot            disabled
 * skinelchi             disabled
 * skinenigmang          disabled
