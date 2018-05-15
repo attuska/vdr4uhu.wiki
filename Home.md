@@ -47,65 +47,48 @@ _A vezérlő billentyűzet illetve távirányító kiosztása. Enélkül nem leh
 _Egyéb alapbeállítások. Ebbe a vdr is és a pluginok is hoznak létre bejegyzéseket. Sokszor előfordult már velem, hogy egyes komolyabb konfigurálási változtatás, vagy összetevő frissítése után, vagy ki tudja, hogy miért, de egyes bejegyzések hibás működést, sőt a vdr összeomlását eredményezték. Ha sikerül kideríteni az összeomlást okozó bűnös plugint (a pluginsorból kivéve) , akkor ennek a pluginnak a bejegyzéseit törölve ebből a setup.conf fájlból újra életre kelthető a vdr._  
 
 ### A vdr indítása
-
 **Újabb és egyszerűbb**
 * **A sima vdr menüpontból** a /etc/vdr/conf.d mappában lévő fájlok használatával.  
 _estetleg terminálból a vdr parancs futtatásával, ha látni szertnénk a vdr üzeneteit, melyeket ekkor oda is írkál_
 
 **Hagyományos szkriptes**
-* **A vdr-szkriptes menüpontból**. Ez az eddig megszokott módon a **/usr/bin/vdrlaunch** nevű indítót indítja, mely a  **/usr/share/vdr/vdrstart** szkriptet másolja be először a /etc/vdr könyvtárba, ha az ott nem lenne, és azzal indítja a vdr-t, az abban általunk szerkeszthető paraméterekkel. Ezt a módot nem likvidáltam, mert nagyobb így a szabadság fok.
+* **A vdr-szkriptes menüpontból**. Ez az eddig megszokott módon a **/usr/bin/vdrlaunch** nevű indítót indítja, mely a  **/usr/share/vdr/vdrstart** szkriptet másolja be először a /etc/vdr könyvtárba, ha az ott nem lenne, és azzal indítja a vdr-t, az abban általunk szerkeszthető paraméterekkel.  
+_Ezt a módot nem likvidáltam, mert nagyobb így a szabadság fok._
 
-Alapból a vdr a beleépített Lcars skin-nel indul. 
-A vdr, ha valamit nem talál, vagy rossz a paramétere, akkor csak villan egyet, és kilép.
-Ilyenkor, hogy szóra bírjuk, tanácsos terminálból indítani először, vagy a vdrlaunch (szkripes indítás), vagy a sima vdr (/etc/conf.d indítás) paranccsal.
-Ha ilyenkor sem leszünk okosabbak, akkor nézzünk bele a /var/log/syslog fájlba, mert oda is írkál üzeneteket. Általában nem találja a betölteni kívánt plugint,vagy valamelyik paraméter hibás.
-A /etc/vdr/conf.d alatti fájlokat akkor is végigolvassa, a ha az első sora ki van kommentezve!
-Jártam már úgy, hogy az egyik fájlban egy - ott maradt # nélkül és emiatt nem indult.
+### Távirányító, billentyűzet betanítása, használata.
+A VDR indulásakor egy billentyűzet betaníttatási üzenettel kezd a **/etc/vdr/remote.conf** fájl hiánya esetén, ha ez a betanítási várakozás a megjelenítő által nincs letilva.  
+A **/etc/vdr/remote.conf** törlésével (átnevezésével) rá lehet venni a vdr-t, hogy induláskor újra billentyűzetet/távirányítógombokat definiálhassunk.
+Ez a **Távirányító** betanítása üzenet a softhddevice megjelenítővel nem látszik, csak a xineliboutputtal, egyes skinek esetében ezzel sem.  
+Jó ötlet, ha a vdr -t a -Pskincurses paranccsal indítjuk terminálból, mivel a skincurses menüje a terminálban jelenik meg, ahol a betanítás szépen elvégezhető. _Ehhez azonban létező DVB eszköznek lennie kell!_
+A távirányító betanításra minden induláskor várakozik, ez a várakozás letiltható a **/etc/vdr/conf.d/vdr.conf** fájlban, a --no-kbd opcióval.  
+Ha xineliboutput helyi megjelenítőt használunk, akkor a xineliboutput plugin beállításában is le kell tiltani ezt, vagy a plugin saját beállító konfig fájljában kézzel kell ezt megtenni.  
+A távirányítók beüzemeltetése külön lapon van.
 
-A /etc/vdr/setup.conf -ban is lehet, hogy valami nem jó és emiatt nem indul, tehát azzal is lehet próbálkozni, hogy ezt a fájlt ideiglenesen kivesszük a látóköréből, hogy újat gyártson!
+### Csatornák lekerestetése és karbantartása
+**Ha még nincsenek**
 
-A xineliboutput plugin szinte mindig működik általában nem kell neki külön opció az ablakjának megjelenéséhez, ha megfelelő opcióját választjuk, a --video=xv a legbiztosabb. Illetve a --video=auto.
-UBK2 -n nekem egyből szó nélkül kilépett, csak a "-Pxineliboutput --video=auto" hatására indult el, második indításhoz ez már nem kellet, simán elindult.
+Érdemes erre a célra egy külön segédprogramot használni, ez lehet **dvb-apps** csomag által szállított **scan**, vagy a **w-scan** csomag által szállított **w_scan** parancssoros programok valamelyike.  
+A vdr is képes csatornakeresésre, ugyanis képes elindulni üres **/etc/vdr/channels.conf** léte esetén is. A vdr csatornakereső pluginja a vdr-wirbelscan plugin, melynek beállítása után elvégeztethető a csatornakeresés.  
+A VDR induláskor az általa észlelt DVB eszközök közül az elsőt fogja használni, hacsak nem állítottunk be mást.
 
-A xineliboutput plugin csak a --hud -t opcióval, tehát hardveres OSD esetén használható a skinflat, skinflatplus pluginokkal, a skinnopacity esetén még így sem. Reméljük, hogy helyre lesz hozva ez a hiba. Erről egyébként hagy üzenetet a syslogban, ha a vdr log level-je legalább 3. Ez az alapértelmezett egyébként.
-A xineliboutput is temérdek beállítási lehetőséggel rendelkezik. Ha nincs hang, akkor a menüjében erre is van megoldás, kimeneti eszközként a default elég jó eredményt ad.
+**Ha már van, ami működik**
 
-A softhddevice plugin is használható a xineliboutput plugin helyett megjelenítőként, főleg akkor, ha nvida kártyánk van.
-A videó lejátszási menüpontot nem jeleníti meg, ami a xineliboutput esetében megjelenik a legtöbb skinnél.
-Ez a plugin hardveresen gyorsított megjelenítést használ, újabban az ATI kártyáknál is működik. Nvidia kártya esetén ajánlottabb a használata, mint a xineliboutput, mivel minden OSD működik vele. Ellenben UHU-RIA alatt valamiért duplázza a képeket, azaz akadozik a képmegjelenetítés nvidia drájverrel, ha a szoftveres kompozitálás az asztalkezelőben engedélyezve van. Nouveau meghajtóval érdekes módon jó az nvidia kártyával. Nouveau használata estén ajánlatos a nouveau-vdpau-fw csomag feltelepítése, hogy hardveresen dekódoljon a grafikus megjelenítő nvidia chip. UBK alatt valamiért a hardveres videó dekódolás nálam nem működik, ezért az nvidia-340 -es csomagot használom.
+Ha a channels.conf üres, akkor ezt közli, ha nem, akkor a **/etc/vdr/channels.conf** -ban definiáltakat próbálja meg elérni.  
+A beállításától függően az utolsó nézettel, vagy általunk meghatározottal indul. Ha nem tudja elérni, akkor ezt közli, és próbálkozni kezd a sorban következővel.  
+Ha megáll valamelyiken és az bejön, akkor beállítható a menüjében a DVB pontban a csatornák frissítésének mikénje. ez lehet tiltott, frissítés, új adók hozzáadása az adott transponderen, akár új transzponderek hozzáfűzése is. Ha talál újakat, akkor azokat az aktuális channels.conf végéhez hozzáfűzi.
 
-Távirányító, billentyűzet betanítása, használata.
+###Indítandó pluginok karbantartása
+A feltelepített plugin csomagok mind szállítanak beállító fájlt, melyek a **/etc/vdr/conf.avail** mappában landolnak. Egyesek saját beállító fájlokat használnak a **/etc/vdr/plugins/** mappában.
 
-A /etc/vdr/remote.conf törlésével( átnevezésével) rá lehet venni a vdr-t, hogy induláskor újra billentyűzetet/távirányítógombokat definiálhassunk.
-Ez a Távirányító betanítása üzenet nekem a softhddevice megjelenítővel nem látszik, csak a xineliboutputtal.
-Jó ötlet, ha a vdr -t a -Pskincurses paranccsal indítjuk terminálból, mivel a skincurses menü a terminálban jelenik meg, ahol a betanítás szépen elvégezhető. Ehhez azonban létező DVB eszköznek lennie kell!
+Amennyiben a VDR-t a **/etc/vdr/conf.d** használatával indítjuk a sima **vdr** paranccsal, vagy a sima vdr indító menüponttal, akkor UHU-2.2 alatt a betöltendő plugin config fájlját a **/etc/vdr/conf.d** -be kézzel  kell  belinkelnük, ha meg változtatva szeretnénk használni, akkor linkelés helyett bemásoljuk oda és kívánságunknak megfelelően megszerkesztjük.
 
-Ha távirányítót szeretnénk billentyűzet helyett használni, akkor vdr nélkül kell először beüzemelni a távirányítót. Ez távirányító fajta függő teljesen, ehhez tanulmányozni kell a lirc honlapját.
-Ha lirc segítségével végeztük, akkor a lirc daemon elindítása után az irw paranccsal ellenőrizhetjük le a helyes működést. Ha már működik, akkor a /etc/vdr/conf.d mappában beírhatjuk a vdr.conf fájlba a --lirc sort, ekkor már a vdr a lirc jelenlétét is érzékelni és használni tudja, a remote.conf törlése után betanítható a távirányító használatára is. Ha xineliboutput megjelenítőt használunk lirc irányítással és nem szeretnénk, hogy megjelenjen az irányítás betanító üzenet az induláskor, akkor a xineliboutput beállító menüjében le kell tiltani a billentyűzet használatát, nem elég a --no-kbd a konfigurációs fájlban.
+UHU 3 UBK -től kezdve erre a **vdrctl** nevű parancssoros progamocska szolgál, ezzel lehet a **/etc/vdr/conf.d** alá linkeket létrehozatni, ottaniakat törölni, vagyis a pluginokat aktiválni, deaktiválni. 
 
-A vdr-xine plugin használatáról.
+A **vdrctl** paraméter nélkül kilistázza a pluginokat és állapotukat, szépen színesen.
 
-A xine letjátszó is használható a megjelenítéshez, ha a betöltetjük ezt a plugint, a xine-ui valamennyi skin-hez használható. DVB eszköz híján nem használható.
-A lejátszás, miután a vdr már fut, a xine vdr:// paranccsal lehetséges.
-A xine-ui -n a vdr gomb nem látszik az alapértelmezett skinnel, csak a xinium skinre fér rá, ott már látható és a skinből is indul a vdr, ha a gombra nyomunk.
-A videó megjelenítésének minősége a xine konfigurációjától függ. Lehet irányítani a vdr távirányítójával a vdr-t, vagy a xine menüjével. 
+Az enabled zöld, a disabled piros, a static fekete színű. A static az fájl és nem link.
 
-A vdr/xbmc páros meg nyugodtan indul a régi módon, hisz ott parancssorból szkript által indul az xbmc indulása előtt a -Psc és a -Pxvdr paraméterekkel.
-UHU-RIA alatt az xbmc nevét mindenütt felváltotta a kodi név.
-
-
-UHU-2.2 alatti jellegzetességek.
-
-Az UHU-3 -hoz képest a változás itt annyi, hogy a pluginok alap config fájljai a /etc/vdr/conf.avail könyvtárba települnek.
-Amennyiben a VDR-t a /etc/vdr/conf.d használatával indítjuk a sima vdr paranccsal, vagy a sima vdr indító menüponttal, akkor a betöltendő plugin config fájlját a /etc/vdr/conf.d -be kell linkelnük, ha meg változtatva szeretnénk használni, akkor linkelés helyett bemásoljuk oda és kívánságunknak megfelelően megszerkesztjük.
-
-Így jobban áttekinthetők a betöltendő pluginok.
-
-UHU-3 alá is átraktam a a pluginok alap konfigurációs fájljait a /etc/vdr/conf.avail könyvtárba.
-A vdrctl programocskával lehet a /etc/vdr/conf.d alatti linkeket létrehozatni, törölni, vagyis a pluginokat aktiválni, deaktiválni. Ez sajnos UHU-2.2 alatt nem működik.
-A vdrctl paraméter nélkül kilistázza a pluginokat és állapotukat, szépen színesen.
-Az enabled zöld, a disabled piros, a static fekete színű.
-
+**Példakimenet:**
 
 * PLUGIN                STATE
 * chanman               enabled
@@ -140,7 +123,11 @@ Az enabled zöld, a disabled piros, a static fekete színű.
 * xvdr                  disabled
 * zappilot              enabled
 
-A vdrctl --help segítséget ad a használatához.
-****
+A **vdrctl --help** segítséget ad a használatához.
 
-UBK2 alatt a skinnopacity helyett a skindesigner plugin van, mely kivánságra az internetről tölt le szép skineket, az általa szállított kettő mellé.
+##Ha nem indul a VDR
+A vdr, ha valamit nem talál, vagy rossz a paramétere, akkor csak villan egyet, és kilép.  
+Ilyenkor, hogy szóra bírjuk, tanácsos terminálból indítani először, vagy a vdrlaunch (szkripes indítás), vagy a sima vdr (/etc/conf.d indítás) paranccsal.
+Ha ilyenkor sem leszünk okosabbak, akkor nézzünk bele a /var/log/syslog fájlba, mert oda is írkál üzeneteket. Általában nem találja a betölteni kívánt plugint,vagy valamelyik paraméter hibás.
+A /etc/vdr/setup.conf -ban is lehet, hogy valami nem jó és emiatt nem indul, tehát azzal is lehet próbálkozni, hogy ezt a fájlt ideiglenesen kivesszük a látóköréből, hogy újat gyártson! A channels.conf is lehet hibás!
+
