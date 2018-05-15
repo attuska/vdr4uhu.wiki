@@ -1,33 +1,24 @@
-Segítségnyújtás VDR használátához UHU-Linux alatt.
+## VDR használata UHU-Linux disztribúcióknál.
 
-A vdr felhasználókat érintő könyvtárai, melyeket minden felhasználó módosíthat, beléjük írkálhat.
+### A vdr felhasználókat érintő könyvtárai, melyeket minden felhasználó módosíthat, beléjük írkálhat.
 
 Minden alább felsorolt könyvtár users (999) csoportú, a tulajdonostól függetlenül.
 Épp ezért a vdr indítás root felhasználóként erősen ellenjavallt!
 (Hogy ne hozzon létre a root bennük más által módosíthatatlan fájlt.)
 
-/var/vdr/video
-A felvételek könyvtára.
+A **/var/vdr/video** a videó felvételek mappája.
 
-/etc/vdr
-A fő konfigurációs könyvtár, melybe mi is, meg a vdr is írkál
+A **/etc/vdr** a fő konfigurációs mappa.
 
-/etc/vdr/plugins
-A pluginok konfigurációs könyvtára, melybe a pluginok is írkálnak
+A **/etc/vdr/plugins** a pluginok konfigurációs mappája.
 
-/etc/vdr/conf.d
-A vdr működését definiáló könyvtár.
-Az ebben lévő tetszőleges nevű fájlokat a vdr csak akkor olvassa, ha nem volt indításakor parancssori kiegészítése. ABC rendben olvassa őket és parancssor kiegészítésként értelmezi és használja őket. A fájlokban # -el kezdő sorokat figyelmen kívül hagyja, mindegyiket soronként olvassa.
-Az első sorban szerepló [pluginnév] hatására betölti a plugint, a fájlban szereplő többi sorban leírt cuccokat meg az illető pluginnak fogja átadni paraméterként. Ha az első sorban [vdr] szerepel, akkor ez nem plugin, hanem magának a vdr -nek szól.
-Az ebben a könyvtárban lévő és a pluginok feltelepítésekor szállított fájlokat tehát meg kell szerkesztgetnünk a kívánt vdr konfigurációnk szerint.
+A **/etc/vdr/conf.d** a vdr működését alapvetően definiáló mappa. Az ebben lévő tetszőleges nevű fájlokat a vdr csak akkor olvassa, ha nem volt indításakor parancssori kiegészítés. ABC rendben olvassa őket soronként és parancssor kiegészítésként értelmezi és használja őket. A # kezdetű sorokat figyelmen kívül hagyja. Az első sorban szerepló **[pluginnév]** hatására betölti a plugint, a fájlban szereplő többi sorban leírt cuccokat meg az illető pluginnak fogja átadni paraméterként. Ha az első sorban **[vdr]** szerepel, akkor ez nem plugin, hanem magának a vdr -nek szól. Az ebben a könyvtárban lévő és a pluginok feltelepítésekor szállított fájlokat tehát meg kell szerkesztgetnünk a kívánt vdr konfigurációnk szerint.
 
 A vdr indítására több lehetőségünk is van.
 
 1. A menüben van egy sima vdr ikon, mely a vdr -t indítja a /etc/vdr/conf.d szerint.
 
-2.Van egy másik is, a vdr-szkriptes, mely az eddig megszokott módon a /usr/bin/vdrlaunch nevű indítót indítja, mely a /usr/share/vdr/vdrstart szkriptet másolja be először a /etc/vdr könyvtárba, ha az ott nem lenne és azzal indítja a vdr-t, az abban általunk szerkeszthető paraméterekkel.
-
-Ezt a 2. -es módot nem likvidáltam, mert nagyobb így a szabadság fok.
+2. Van egy másik is, a vdr-szkriptes, mely az eddig megszokott módon a /usr/bin/vdrlaunch nevű indítót indítja, mely a /usr/share/vdr/vdrstart szkriptet másolja be először a /etc/vdr könyvtárba, ha az ott nem lenne és azzal indítja a vdr-t, az abban általunk szerkeszthető paraméterekkel. Ezt a kettes módot nem likvidáltam, mert nagyobb így a szabadság fok.
 
 Az átállással egyidőben pár pluginunk új nevet kapott:
 
