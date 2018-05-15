@@ -80,7 +80,7 @@ Ha megáll valamelyiken és az bejön, akkor beállítható a menüjében a DVB 
 ### Indítandó pluginok karbantartása
 A feltelepített plugin csomagok mind szállítanak beállító fájlt, melyek a **/etc/vdr/conf.avail** mappában landolnak. Egyesek saját beállító fájlokat használnak a **/etc/vdr/plugins/** mappában.
 
-Amennyiben a VDR-t a **/etc/vdr/conf.d** használatával indítjuk a sima **vdr** paranccsal, vagy a sima vdr indító menüponttal, akkor UHU-2.2 alatt a betöltendő plugin config fájlját a **/etc/vdr/conf.d** -be kézzel  kell  belinkelnük, ha meg változtatva szeretnénk használni, akkor linkelés helyett bemásoljuk oda és kívánságunknak megfelelően megszerkesztjük.
+Amennyiben a VDR-t a **/etc/vdr/conf.d** használatával indítjuk a sima **vdr** paranccsal, vagy a sima vdr indító menüponttal, akkor UHU-2.2 alatt a betöltendő plugin config fájlját a **/etc/vdr/conf.d** -be kézzel kell belinkelnük, ha meg változtatva szeretnénk használni, akkor linkelés helyett bemásoljuk oda és kívánságunknak megfelelően megszerkesztjük.
 
 UHU 3 UBK -től kezdve erre a **vdrctl** nevű parancssoros progamocska szolgál, ezzel lehet a **/etc/vdr/conf.d** alá linkeket létrehozatni, ottaniakat törölni, vagyis a pluginokat aktiválni, deaktiválni. 
 
