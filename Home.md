@@ -38,7 +38,7 @@ _Az aktuálisan dvb források listája._
 _Számomra egyelőre ismeretlen, még nem használt beállító_  
 
 
-**Kezdetben hiányzó, hiányzásuk esetén létrejövő beállító fájlok:**
+**Kezdetben hiányzó, hiányzásuk esetén létrejövő beállító fájlok:**  
 _Törlése használható új előállítattására_
 
 **/etc/vdr/remote.conf**  
@@ -77,7 +77,7 @@ Ha a channels.conf üres, akkor ezt közli, ha nem, akkor a **/etc/vdr/channels.
 A beállításától függően az utolsó nézettel, vagy általunk meghatározottal indul. Ha nem tudja elérni, akkor ezt közli, és próbálkozni kezd a sorban következővel.  
 Ha megáll valamelyiken és az bejön, akkor beállítható a menüjében a DVB pontban a csatornák frissítésének mikénje. ez lehet tiltott, frissítés, új adók hozzáadása az adott transponderen, akár új transzponderek hozzáfűzése is. Ha talál újakat, akkor azokat az aktuális channels.conf végéhez hozzáfűzi.
 
-###Indítandó pluginok karbantartása
+### Indítandó pluginok karbantartása
 A feltelepített plugin csomagok mind szállítanak beállító fájlt, melyek a **/etc/vdr/conf.avail** mappában landolnak. Egyesek saját beállító fájlokat használnak a **/etc/vdr/plugins/** mappában.
 
 Amennyiben a VDR-t a **/etc/vdr/conf.d** használatával indítjuk a sima **vdr** paranccsal, vagy a sima vdr indító menüponttal, akkor UHU-2.2 alatt a betöltendő plugin config fájlját a **/etc/vdr/conf.d** -be kézzel  kell  belinkelnük, ha meg változtatva szeretnénk használni, akkor linkelés helyett bemásoljuk oda és kívánságunknak megfelelően megszerkesztjük.
@@ -125,7 +125,7 @@ Az enabled zöld, a disabled piros, a static fekete színű. A static az fájl �
 
 A **vdrctl --help** segítséget ad a használatához.
 
-##Ha nem indul a VDR
+### Ha nem indul a VDR
 A vdr, ha valamit nem talál, vagy rossz a paramétere, akkor csak villan egyet, és kilép.  
 Ilyenkor, hogy szóra bírjuk, tanácsos terminálból indítani először, vagy a vdrlaunch (szkripes indítás), vagy a sima vdr (/etc/conf.d indítás) paranccsal.
 Ha ilyenkor sem leszünk okosabbak, akkor nézzünk bele a /var/log/syslog fájlba, mert oda is írkál üzeneteket. Általában nem találja a betölteni kívánt plugint,vagy valamelyik paraméter hibás.
