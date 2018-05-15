@@ -6,13 +6,11 @@ Minden alább felsorolt könyvtár users (999) csoportú, a tulajdonostól függ
 Épp ezért a vdr indítás root felhasználóként erősen ellenjavallt!
 (Hogy ne hozzon létre a root bennük más által módosíthatatlan fájlt.)
 
-A **/var/vdr/video** a videó felvételek mappája.
-
-A **/etc/vdr** a fő konfigurációs mappa.
-
-A **/etc/vdr/plugins** a pluginok konfigurációs mappája.
-
-A **/etc/vdr/conf.d** a vdr működését alapvetően definiáló mappa. Az ebben lévő tetszőleges nevű fájlokat a vdr csak akkor olvassa, ha nem volt indításakor parancssori kiegészítés. ABC rendben olvassa őket soronként és parancssor kiegészítésként értelmezi és használja őket. A # kezdetű sorokat figyelmen kívül hagyja. Az első sorban szerepló **[pluginnév]** hatására betölti a plugint, a fájlban szereplő többi sorban leírt cuccokat meg az illető pluginnak fogja átadni paraméterként. Ha az első sorban **[vdr]** szerepel, akkor ez nem plugin, hanem magának a vdr -nek szól. Az ebben a könyvtárban lévő és a pluginok feltelepítésekor szállított fájlokat tehát meg kell szerkesztgetnünk a kívánt vdr konfigurációnk szerint.
+A **/var/vdr/video** a videó felvételek mappája.  
+A **/etc/vdr** a fő konfigurációs mappa.  
+A **/etc/vdr/plugins** a pluginok konfigurációs mappája.  
+A **/etc/vdr/conf.d** a vdr működését alapvetően definiáló mappa.  
+_Az ebben lévő tetszőleges nevű fájlokat a vdr csak akkor olvassa, ha nem volt indításakor parancssori kiegészítés. ABC rendben olvassa őket soronként és parancssor kiegészítésként értelmezi és használja őket. A # kezdetű sorokat figyelmen kívül hagyja. Az első sorban szereplő **[pluginnév]** hatására betölti a plugint, a fájlban szereplő többi sorban leírt cuccokat meg az illető pluginnak fogja átadni paraméterként. Ha az első sorban **[vdr]** szerepel, akkor ez nem plugin, hanem magának a vdr -nek szól. Az ebben a könyvtárban lévő és a pluginok feltelepítésekor szállított fájlokat tehát meg kell szerkesztgetnünk a kívánt vdr konfigurációnk szerint._
 
 A vdr indítására több lehetőségünk is van.
 
@@ -20,91 +18,93 @@ A vdr indítására több lehetőségünk is van.
 
 2. Van egy másik is, a vdr-szkriptes, mely az eddig megszokott módon a /usr/bin/vdrlaunch nevű indítót indítja, mely a /usr/share/vdr/vdrstart szkriptet másolja be először a /etc/vdr könyvtárba, ha az ott nem lenne és azzal indítja a vdr-t, az abban általunk szerkeszthető paraméterekkel. Ezt a kettes módot nem likvidáltam, mert nagyobb így a szabadság fok.
 
-Az átállással egyidőben pár pluginunk új nevet kapott:
+UHU 3 (UBK)-tól kezdve a hivatalos UHU kiadásokhoz képest pár pluginunk új nevet kapott:
 
-vdr-sc -> vdr-plugin-sc
-vdr-channellist -> vdr-plugin-channellists
-vdr-dvd ->vdr-plugin-dvd
-vdr-chanman -> vdr-plugin-chanman
-vdr-skinenigmang -> vdr-plugin-skinenigmang
-vdr-streamdev -> vdr-plugin-streamdev
-vdr-text2skin -> vdr-plugin-text2skin
-vdr-zappilot -> vdr-plugin-zappilot
+vdr-sc -> vdr-plugin-sc  
+vdr-channellist -> vdr-plugin-channellists  
+vdr-dvd ->vdr-plugin-dvd  
+vdr-chanman -> vdr-plugin-chanman  
+vdr-skinenigmang -> vdr-plugin-skinenigmang  
+vdr-streamdev -> vdr-plugin-streamdev  
+vdr-text2skin -> vdr-plugin-text2skin  
+vdr-zappilot -> vdr-plugin-zappilot  
 
-Az újak valamennyien helyettesítik a régit, tehát ütköznek e régivel, de ez nem is baj, hisz úgysem lehet az API változás miatt a régieket használni.
-Tehát természetes, hogy az újak leszedik feltelepülésük előtt a régieket.
-
-
-A vdr feltelepítésekor ezeket a konfigurációs fájlokat szállítja:
-
-/etc/vdr/conf.d/01-vdr.conf
-/etc/vdr/conf.d/50-dvbsddevice.conf
-/etc/vdr/conf.d/50-hello.conf
-/etc/vdr/conf.d/50-pictures.conf
-/etc/vdr/conf.d/50-rcu.conf
-/etc/vdr/channels.conf
-/etc/vdr/diseqc.conf
-/etc/vdr/keymacros.conf
-/etc/vdr/scr.conf
-/etc/vdr/sources.conf
-/etc/vdr/svdrphosts.conf
+_Az újak valamennyien helyettesítik a régit, tehát ütköznek e régivel, de ez nem is baj, hisz úgysem lehet az API változás miatt a régieket használni._
+_Tehát természetes, hogy az újak leszedik feltelepülésük előtt a régieket._
 
 
-Ezek csak példa konfigurációk, a channels.conf a 19.2E Astra műholdon lévő német adók listáját tartalmazza. Valószínű, hogy nekünk nem erre lesz szükségünk. A diseqc.conf csak a műholdasoknak kell többfejes, vagy forgatómotoros rendszerekhez, földi és kábel adóknál biztos nem kell. A sources.conf az aktuálisan működő műholdak listáját tartalmazza. A remote.conf, a setup conf még hiányzik, majd menet közben jönnek létre. A /etc/vdr/conf.d/01-vdr.conf tanulmányozása és szerkesztése sokat segíthet. A péda pluginokra valószínűleg soha nem lesz szükségünk, habár ki tudja?
-Minimális induláshoz elegendő egy megjelenítő plugin, sőt, mi több, dvb eszköz híján is indul.
+A vdr feltelepítésekor ezeket az alap (példa) konfigurációs fájlokat szállítja:
 
-Az alap vdr önmagában pluginok nélkül csak akkor használható, ha a dvb kártya képes videó és hang megjelenítésére, azaz "full featured" képességű, ekkor a dvb eszköz rendelkezik magában is valamilyen megjelenítő kimenettel, melyre a megjelenítő eszköz csatlakozhat.
-Ha nem ilyen a dvb eszköz, akkor vagy adatfolyam továbbító, vagy megjelenítő pluginra van szüksége.
+/etc/vdr/conf.d/01-vdr.conf  
+/etc/vdr/conf.d/50-dvbsddevice.conf  
+/etc/vdr/conf.d/50-hello.conf  
+/etc/vdr/conf.d/50-pictures.conf  
+/etc/vdr/conf.d/50-rcu.conf  
+/etc/vdr/channels.conf  
+/etc/vdr/diseqc.conf  
+/etc/vdr/keymacros.conf  
+/etc/vdr/scr.conf  
+/etc/vdr/sources.conf  
+/etc/vdr/svdrphosts.conf  
+
+A **channels.conf** a 19.2E Astra műholdon lévő német adók listáját tartalmazza, valószínű, hogy nekünk nem erre lesz szükségünk.  
+A **diseqc.conf** csak a műholdasoknak kell többfejes, vagy forgatómotoros rendszerekhez, földi és kábel adóknál érdektelen.  
+A **sources.conf** az aktuálisan működő műholdak és források listáját tartalmazza.  
+A **/etc/vdr/conf.d/01-vdr.conf** tanulmányozása sokat segíthet, szerkesztése valószínűleg szükséges is. 
+A **remote.conf** a billentyűzeté illetve a távirányítóé, még hiányzik, majd menet közben jön létre.    
+A **setup conf** még szintén hiányzik, majd menet közben jön létre.  
+_Ebbe a vdr is és a pluginok is hoznak létre bejegyzéseket. Sokszor előfordult már velem, hogy egyes komolyabb konfigurálási változtatás, vagy összetevő frissítése után, vagy ki tudja, hogy miért, de egyes bejegyzések hibás működést, sőt a vdr összeomlását eredményezték. Ha sikerül kideríteni az összeomlást okozó bűnös plugint (a pluginsorból kivéve) , akkor ennek a pluginnak a bejegyzéseit törölve ebből a setup.conf fájlból újra életre kelthető a vdr._  
+A szállított példa pluginok konfigurálására valószínűleg soha nem lesz szükségünk, habár ki tudja?  
+Továbbá a /etc/vdr/plugins/pluginnév könyvtárba is írkálhatnak a pluginok maguknak beállítási feljegyzéseket.
+
+Az alap vdr önmagában pluginok nélkül helyi képmegjelenítésre csak akkor használható, ha a dvb eszköz "full featured" képességű, ekkor rendelkezik magában is valamilyen megjelenítő kimenettel, melyre a megjelenítő eszköz csatlakozhat.
+Ha nem ilyen, akkor szerverként adatfolyam továbbító plugin szükséges, egyébként helyi megjelenítő pluginra van szükség.  
+Minimális induláshoz elegendő egy megjelenítő plugin, mi több, dvb eszköz híján is indul a vdr a xineliboutput pluginnal, ekkor médialejátszóként használható.
 
 Kódolt adók vételéhez előfizetéses kártya kell és ennek fogadására képes DVB eszköz.
 Ha az eszköz nem ilyen, akkor is kell elérhető előfizetéses kártya valamilyen kártyaolvasóban, melyhez a vdr pluginnal csatlakozni tud.
 
-Fontosabb pluginok
-vdr-dvbapi
-vdr-plugin-sc
-
 Adatfolyam pluginok
 
-vdr-plugin-streamdev: hálózatba továbbítja az adatfolyamot
-vdr-plugin-xvdr: Az xbmc, újabb nevén a kodi számára szolgáltatja az adatfolyamot.
+vdr-plugin-streamdev: hálózatba továbbítja az adatfolyamot  
+vdr-plugin-xvdr: Az xbmc, újabb nevén a kodi számára szolgáltatja az adatfolyamot.  
 
 Megjelenítő pluginok
 
-vdr-softhddevice: ffmpeg alapú truecolor
-vdr-xineliboutput: xine-lib alapú
-vdr-xine: xine-ui -t használó
+vdr-softhddevice: ffmpeg alapú truecolor  
+vdr-xineliboutput: xine-lib alapú  
+vdr-xine: xine-ui -t használó  
 skincurses: csak karakteres terminált használó és a kezelő felületet megjelenítő 
 
 Kódolt adók vételét elősegítő pluginok
 
-vdr-plugin-sc: hagyományos kártyaolvasókhoz csatlakozás
-vdr-dvbapi: OSCAM kártyakezelő szerverhez csatlakozás
+vdr-plugin-sc: hagyományos kártyaolvasókhoz  
+vdr-dvbapi: OSCAM kártyakezelő szerverhez  
 
 OSD felület pluginok
 
-vdr-skinelchi
-vdr-skinflat
-vdr-skinflatpus
-vdr-skinnopacity
-vdr-skinsoppalusikka
-vdr-plugin-skinenigmang
+vdr-skinelchi  
+vdr-skinflat  
+vdr-skinflatpus  
+vdr-skinnopacity  
+vdr-skinsoppalusikka  
+vdr-plugin-skinenigmang  
 vdr-plugin-text2skin
 
 Kényelmi pluginok
 
-vdr-femon: csatorna térerő és infó
-vdr-live: a vdr vezérlése hálózati böngészőkből 
-vdr-osdteletext: teletext
-vdr-plugin-chanman: csatorna csoportosítás
-vdr-plugin-channellists: csatornalista váltás
-vdr-plugin-dvd: dvd lejátszás
-vdr-remote: távirányító használata
-vdr-epgfixer: EPG javító
-vdr-plugin-zappilot: gyors csatornaváltás
-vdr-screenshot: képernyőfotó
-vdr-tvguide: kényelmesebb EPG
-vdr-wirbelscan: csatornakeresés
-
+vdr-femon: csatorna térerő és infó  
+vdr-live: a vdr vezérlése hálózati böngészőkből   
+vdr-osdteletext: teletext  
+vdr-plugin-chanman: csatorna csoportosítás  
+vdr-plugin-channellists: csatornalista váltás  
+vdr-plugin-dvd: dvd lejátszás  
+vdr-remote: távirányító használata  
+vdr-epgfixer: EPG javító  
+vdr-plugin-zappilot: gyors csatornaváltás  
+vdr-screenshot: képernyőfotó  
+vdr-tvguide: kényelmesebb EPG  
+vdr-wirbelscan: csatornakeresés  
 
 
 Alapból a vdr a beleépített Lcars skin-nel indul. 
@@ -123,7 +123,7 @@ A xineliboutput plugin csak a --hud -t opcióval, tehát hardveres OSD esetén h
 A xineliboutput is temérdek beállítási lehetőséggel rendelkezik. Ha nincs hang, akkor a menüjében erre is van megoldás, kimeneti eszközként a default elég jó eredményt ad.
 
 A softhddevice plugin is használható a xineliboutput plugin helyett megjelenítőként, főleg akkor, ha nvida kártyánk van.
-Harveres DVB eszköz híján a videó lejátszási menü nincs nál, ami a xineliboutput esetében megjelenik.
+A videó lejátszási menüpontot nem jeleníti meg, ami a xineliboutput esetében megjelenik a legtöbb skinnél.
 Ez a plugin hardveresen gyorsított megjelenítést használ, újabban az ATI kártyáknál is működik. Nvidia kártya esetén ajánlottabb a használata, mint a xineliboutput, mivel minden OSD működik vele. Ellenben UHU-RIA alatt valamiért duplázza a képeket, azaz akadozik a képmegjelenetítés nvidia drájverrel, ha a szoftveres kompozitálás az asztalkezelőben engedélyezve van. Nouveau meghajtóval érdekes módon jó az nvidia kártyával. Nouveau használata estén ajánlatos a nouveau-vdpau-fw csomag feltelepítése, hogy hardveresen dekódoljon a grafikus megjelenítő nvidia chip. UBK alatt valamiért a hardveres videó dekódolás nálam nem működik, ezért az nvidia-340 -es csomagot használom.
 
 Távirányító, billentyűzet betanítása, használata.
@@ -135,17 +135,12 @@ Jó ötlet, ha a vdr -t a -Pskincurses paranccsal indítjuk terminálból, mivel
 Ha távirányítót szeretnénk billentyűzet helyett használni, akkor vdr nélkül kell először beüzemelni a távirányítót. Ez távirányító fajta függő teljesen, ehhez tanulmányozni kell a lirc honlapját.
 Ha lirc segítségével végeztük, akkor a lirc daemon elindítása után az irw paranccsal ellenőrizhetjük le a helyes működést. Ha már működik, akkor a /etc/vdr/conf.d mappában beírhatjuk a vdr.conf fájlba a --lirc sort, ekkor már a vdr a lirc jelenlétét is érzékelni és használni tudja, a remote.conf törlése után betanítható a távirányító használatára is. Ha xineliboutput megjelenítőt használunk lirc irányítással és nem szeretnénk, hogy megjelenjen az irányítás betanító üzenet az induláskor, akkor a xineliboutput beállító menüjében le kell tiltani a billentyűzet használatát, nem elég a --no-kbd a konfigurációs fájlban.
 
-A /etc/vdr/setup.conf fájlba a vdr is és a pluginok is hoznak létre bejegyzéseket.
-Továbbá a /etc/vdr/plugins/pluginnév könyvtárba is írkálhatnak a pluginok maguknak beállítási feljegyzéseket.
-Sokszor előfordult már velem, hogy egyes komolyabb konfigurálási változtatás, vagy összetevő frissítése után, vagy ki tudja, hogy miért, de egyes bejegyzések hibás működést, sőt a vdr összeomlását eredményezi.
-Ha sikerül kideríteni az összeomlást okozó bűnös plugint (a pluginsorból kivéve) , akkor ennek a pluginnak a bejegyzéseit törölve ebből a setup.conf fájlból újra életre kelthető a vdr.
-
 A vdr-xine plugin használatáról.
 
 A xine letjátszó is használható a megjelenítéshez, ha a betöltetjük ezt a plugint, a xine-ui valamennyi skin-hez használható. DVB eszköz híján nem használható.
 A lejátszás, miután a vdr már fut, a xine vdr:// paranccsal lehetséges.
 A xine-ui -n a vdr gomb nem látszik az alapértelmezett skinnel, csak a xinium skinre fér rá, ott már látható és a skinből is indul a vdr, ha a gombra nyomunk.
-A videó megjelenítésének minősége a xine konfigurációjától függ. Lehet irányítan a vdr távirányítójával a vdr-t, vagy a xine menüjével. 
+A videó megjelenítésének minősége a xine konfigurációjától függ. Lehet irányítani a vdr távirányítójával a vdr-t, vagy a xine menüjével. 
 
 A vdr/xbmc páros meg nyugodtan indul a régi módon, hisz ott parancssorból szkript által indul az xbmc indulása előtt a -Psc és a -Pxvdr paraméterekkel.
 UHU-RIA alatt az xbmc nevét mindenütt felváltotta a kodi név.
@@ -200,4 +195,4 @@ Az enabled zöld, a disabled piros, a static fekete színű.
 A vdrctl --help segítséget ad a használatához.
 ****
 
-UBK2 alatt a skinnopacity helyett a skindesigner plugin van, mely kivánségra az internetről tölt le szép skineket, az általa szállított kettő mellé.
+UBK2 alatt a skinnopacity helyett a skindesigner plugin van, mely kivánságra az internetről tölt le szép skineket, az általa szállított kettő mellé.
