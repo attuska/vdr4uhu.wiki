@@ -1,44 +1,59 @@
-## VDR használata UHU-Linux disztribúcióknál.
+# VDR használata UHU-Linux disztribúcióknál.
 
-### A vdr felhasználókat érintő könyvtárai, melyeket minden felhasználó módosíthat, beléjük írkálhat.
+## A vdr felhasználókat érintő könyvtárai.
 
-Minden alább felsorolt könyvtár users (999) csoportú, a tulajdonostól függetlenül.
-Épp ezért a vdr indítás root felhasználóként erősen ellenjavallt!
-(Hogy ne hozzon létre a root bennük más által módosíthatatlan fájlt.)
+**Minden alább felsorolt könyvtár users (999) csoportú, a tulajdonostól függetlenül, ezért a vdr indítása root felhasználóként erősen ellenjavallt, mert a rendszergazda bennük más által módosíthatatlan fájlt hozhat létre.**
 
 A **/var/vdr/video** a videó felvételek mappája.  
 A **/etc/vdr** a fő konfigurációs mappa.  
 A **/etc/vdr/plugins** a pluginok konfigurációs mappája.  
 A **/etc/vdr/conf.d** a vdr működését alapvetően definiáló mappa.  
-_Az ebben lévő tetszőleges nevű fájlokat a vdr csak akkor olvassa, ha nem volt indításakor parancssori kiegészítés. ABC rendben soronként olvassa őket és parancssor kiegészítésként értelmezi és használja őket. A # kezdetű sorokat figyelmen kívül hagyja. Az első sorban szereplő **[pluginnév]** hatására betölti a plugint, a fájlban szereplő többi sorban leírt cuccokat meg az illető pluginnak fogja átadni paraméterként. Ha az első sorban **[vdr]** szerepel, akkor ez nem plugin, hanem magának a vdr -nek szól. Az ebben a könyvtárban lévő és a pluginok feltelepítésekor szállított fájlokat tehát meg kell szerkesztgetnünk a kívánt vdr konfigurációnk szerint._
+_Az ebben lévő tetszőleges nevű fájlokat a vdr csak akkor olvassa, ha nem volt indításakor parancssori kiegészítése. Ekkor ABC rendben soronként olvassa őket. A # kezdetű sorokat figyelmen kívül hagyja. Akkor is végigolvassa, ha annak az első sora ki van kommentezve! Jártam már úgy, hogy az egyik fájlban egy - ott maradt # nélkül és emiatt nem indult a vdr. Az első sorban szereplő **[pluginnév]** hatására betölti a plugint, a fájlban szereplő többi sor tartalmát egyenként továbbítja az illető pluginnak paraméterként. Ha az első sorban **[vdr]** szerepel, akkor ez nem plugin, hanem magának a vdr -nek szól. Az ebben a könyvtárban lévő és a pluginok feltelepítésekor szállított fájlokat tehát meg kell szerkesztgetnünk a kívánt vdr konfigurációnk szerint._
 
-A vdr indítására több lehetőségünk is van.
+## Konfigurációs fájlok:
+**A vdr feltelepítésekor ezeket az alap konfigurációs fájlokat szállítja:**
 
-1. A menüben van egy sima vdr ikon, mely a vdr -t indítja a /etc/vdr/conf.d szerint.
 
-2. Van egy másik is, a vdr-szkriptes, mely az eddig megszokott módon a /usr/bin/vdrlaunch nevű indítót indítja, mely a /usr/share/vdr/vdrstart szkriptet másolja be először a /etc/vdr könyvtárba, ha az ott nem lenne és azzal indítja a vdr-t, az abban általunk szerkeszthető paraméterekkel. Ezt a kettes módot nem likvidáltam, mert nagyobb így a szabadság fok.
+**/etc/vdr/conf.d/01-vdr.conf**  
+_Alap beállító, a tanulmányozása sokat segíthet, szerkesztése valószínűleg szükséges is._  
+**/etc/vdr/conf.d/50-dvbsddevice.conf**  
+_Hardveres sd megjelenítős eszköz beállítója_  
+**/etc/vdr/conf.d/50-hello.conf**  
+_A demonstrációs hello plugin beállítója_  
+**/etc/vdr/conf.d/50-pictures.conf**  
+_A demonstrációs pictures plugin beállítója_  
+**/etc/vdr/conf.d/50-rcu.conf**  
+_Számomra még ismeretlen rcu plugin beállítója_  
+**/etc/vdr/channels.conf**  
+_Csatornalista. Kezdetben a 19.2E Astra műholdon lévő német adók listáját tartalmazza, valószínű, hogy nekünk nem erre lesz szükségünk, hanem sajátot fogunk használni._  
+**/etc/vdr/diseqc.conf**  
+_Csak a műholdasoknak kell többfejes, vagy forgatómotoros rendszerekhez, földi és kábel adóknál érdektelen._  
+**/etc/vdr/keymacros.conf**  
+_Saját billentyű makrók definíciós fájlja, én még nem használtam._  
+**/etc/vdr/scr.conf**  
+_Saját képmegjenítő definíciós fájlja, én még nem használtam._  
+**/etc/vdr/sources.conf**  
+_Az aktuálisan dvb források listája._  
+**/etc/vdr/svdrphosts.conf**  
+_Számomra egyelőre ismeretlen, még nem használt beállító_  
 
-A vdr feltelepítésekor ezeket az alap (példa) konfigurációs fájlokat szállítja:
 
-/etc/vdr/conf.d/01-vdr.conf  
-/etc/vdr/conf.d/50-dvbsddevice.conf  
-/etc/vdr/conf.d/50-hello.conf  
-/etc/vdr/conf.d/50-pictures.conf  
-/etc/vdr/conf.d/50-rcu.conf  
-/etc/vdr/channels.conf  
-/etc/vdr/diseqc.conf  
-/etc/vdr/keymacros.conf  
-/etc/vdr/scr.conf  
-/etc/vdr/sources.conf  
-/etc/vdr/svdrphosts.conf  
+**Kezdetben hiányzó, hiányzásuk esetén létrejövő beállító fájlok:**
+_Törlése használható új előállítattására_
 
-A **channels.conf** a 19.2E Astra műholdon lévő német adók listáját tartalmazza, valószínű, hogy nekünk nem erre lesz szükségünk.  
-A **diseqc.conf** csak a műholdasoknak kell többfejes, vagy forgatómotoros rendszerekhez, földi és kábel adóknál érdektelen.  
-A **sources.conf** az aktuálisan működő műholdak és források listáját tartalmazza.  
-A **/etc/vdr/conf.d/01-vdr.conf** tanulmányozása sokat segíthet, szerkesztése valószínűleg szükséges is. 
-A **remote.conf** a billentyűzeté illetve a távirányítóé, még hiányzik, majd menet közben jön létre.    
-A **setup conf** még szintén hiányzik, majd menet közben jön létre.  
-_Ebbe a vdr is és a pluginok is hoznak létre bejegyzéseket. Sokszor előfordult már velem, hogy egyes komolyabb konfigurálási változtatás, vagy összetevő frissítése után, vagy ki tudja, hogy miért, de egyes bejegyzések hibás működést, sőt a vdr összeomlását eredményezték. Ha sikerül kideríteni az összeomlást okozó bűnös plugint (a pluginsorból kivéve) , akkor ennek a pluginnak a bejegyzéseit törölve ebből a setup.conf fájlból újra életre kelthető a vdr._  
+**/etc/vdr/remote.conf**  
+_A vezérlő billentyűzet illetve távirányító kiosztása. Enélkül nem lehet irányítani!_     
+**/etc/vdr/setup conf**  
+_Egyéb alapbeállítások. Ebbe a vdr is és a pluginok is hoznak létre bejegyzéseket. Sokszor előfordult már velem, hogy egyes komolyabb konfigurálási változtatás, vagy összetevő frissítése után, vagy ki tudja, hogy miért, de egyes bejegyzések hibás működést, sőt a vdr összeomlását eredményezték. Ha sikerül kideríteni az összeomlást okozó bűnös plugint (a pluginsorból kivéve) , akkor ennek a pluginnak a bejegyzéseit törölve ebből a setup.conf fájlból újra életre kelthető a vdr._  
+
+### A vdr indítása
+
+**Újabb és egyszerűbb**
+* **A sima vdr menüpontból** a /etc/vdr/conf.d mappában lévő fájlok használatával.  
+_estetleg terminálból a vdr parancs futtatásával, ha látni szertnénk a vdr üzeneteit, melyeket ekkor oda is írkál_
+
+**Hagyományos szkriptes**
+* **A vdr-szkriptes menüpontból**. Ez az eddig megszokott módon a **/usr/bin/vdrlaunch** nevű indítót indítja, mely a  **/usr/share/vdr/vdrstart** szkriptet másolja be először a /etc/vdr könyvtárba, ha az ott nem lenne, és azzal indítja a vdr-t, az abban általunk szerkeszthető paraméterekkel. Ezt a módot nem likvidáltam, mert nagyobb így a szabadság fok.
 
 Alapból a vdr a beleépített Lcars skin-nel indul. 
 A vdr, ha valamit nem talál, vagy rossz a paramétere, akkor csak villan egyet, és kilép.
