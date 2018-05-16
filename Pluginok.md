@@ -56,6 +56,7 @@ _Az újak valamennyien helyettesítik a régit, leszedik feltelepülésük előt
 **vdr-plugin-zappilot** _gyors csatornaváltó és böngésző_  
 **vdr-screenshot** _képernyőfotó_  
 **vdr-tvguide** _kényelmesebb true color EPG. (UHU-3, UBK1)_  
+**vdr-plugin-tvguide** _kényelmesebb true color EPG (UBK2 -től kezdve)_  
 **vdr-tvguideng** _kényelmesebb true color EPG (UBK2 -től kezdve)_  
 **vdr-wirbelscan** _csatornakereső_  
 
