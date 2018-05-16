@@ -15,7 +15,8 @@ _Az ebben lévő tetszőleges nevű fájlokat a vdr csak akkor olvassa, ha nem v
 
 
 **/etc/vdr/conf.d/01-vdr.conf**  
-_Alap beállító, a tanulmányozása sokat segíthet, szerkesztése valószínűleg szükséges is._  
+_Alap beállító, a tanulmányozása sokat segíthet, szerkesztése valószínűleg szükséges is._   
+_Erősen ajánlom a -s killall vdr opciót, hogy a vdr -ből a kilépés egyszerű legyen._   
 **/etc/vdr/conf.d/50-dvbsddevice.conf**  
 _Hardveres sd megjelenítős eszköz beállítója_  
 **/etc/vdr/conf.d/50-hello.conf**  
