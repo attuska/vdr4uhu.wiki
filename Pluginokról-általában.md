@@ -1,11 +1,8 @@
-Az alap vdr önmagában pluginok nélkül helyi képmegjelenítésre csak akkor használható, ha a dvb eszköz "full featured" képességű, ekkor rendelkezik magában is valamilyen megjelenítő kimenettel, melyre a megjelenítő eszköz csatlakozhat.
-Ha nem ilyen, akkor szerverként adatfolyam továbbító plugin szükséges, egyébként helyi megjelenítő pluginra van szükség.  
-Minimális induláshoz elegendő egy megjelenítő plugin, mi több, dvb eszköz híján is indul a vdr a xineliboutput pluginnal, ekkor médialejátszóként használható.
-Alapból a vdr a beleépített Lcars skin-nel indul. 
+### A legtöbb plugin által szállított beállító config fájljának tanulmányozása és esetleges módosítása erősen ajánlott!
+_A szállított példa pluginok konfigurálására valószínűleg soha nem lesz szükségünk, habár ki tudja?_  
 
-A szállított példa pluginok konfigurálására valószínűleg soha nem lesz szükségünk, habár ki tudja?  
-
-UHU 3 (UBK)-tól kezdve a hivatalos UHU kiadásokhoz képest pár pluginunk új nevet kapott:
+Temérdek plugin készült a vdr maghoz, ezek közül én csak az általam arra méltónak ítélteket készítettem el csomagszinten is.
+UHU 3 (UBK)-tól kezdve a hivatalos UHU kiadásokhoz képest pár plugin csomagunk új nevet kapott:
 
 * vdr-sc -> vdr-plugin-sc  
 * vdr-channellist -> vdr-plugin-channellists  
@@ -60,32 +57,6 @@ _Az újak valamennyien helyettesítik a régit, leszedik feltelepülésük előt
 **vdr-wirbelscan** _csatornakereső_  
 
 ## Egyes pluginok jelegzetességei
-
-**vdr-xineliboutput**
-
-Szinte mindig működik általában nem kell neki külön opció az ablakjának megjelenéséhez, ha megfelelő opcióját választjuk, a --video=xv a legbiztosabb, illetve a --video=auto.
-UBK2 -n nekem egyből szó nélkül kilépett, csak a "-Pxineliboutput --video=auto" hatására indult el, második indításhoz ez már nem kellett, simán elindult.  
-Temérdek beállítási lehetőséggel rendelkező gyors megjelenítő. Ha nincs hang, akkor a menüjében erre is van megoldás, kimeneti eszközként a default elég jó eredményt ad.  
-Csak a --hud -t opcióval, használható true color megjelenítőt igénylő pluginokhoz, különben a vdr szegmetációs hibával összeomlik. _(A skinnopacity pluginnal UHU 3 esetén még így sem használható.)_ Erről egyébként hagy üzenetet a syslogban, ha a vdr log level-je legalább 3. Ez az alapértelmezett egyébként.  
-Ha xineliboutput megjelenítőt használunk lirc irányítással és nem szeretnénk, hogy megjelenjen az irányítás betanító üzenet az induláskor, akkor a xineliboutput beállító menüjében le kell tiltani a billentyűzet használatát, nem elég a --no-kbd a VDR konfigurációs fájljában.
-
-**vdr-softhddevice**
-
-Ez ffmpeg alapú truecolor megjelenítő, alapértelmezetten hardveresen gyorsított megjelenítést használ nvidia kártyáknál, újabban az ATI kártyáknál is működik.  
-Ez a hardveres gyorsítás opcionálisan letiltható. A VDR távirányító betanítást és a videó lejátszási menüpontot nem jeleníti meg.
-Nvidia kártya esetén ajánlottabb a használata, mint a xineliboutput, mivel minden OSD működik vele.  
-UHU-RIA alatt valamiért duplázza a képeket, azaz akadozik a képmegjelenítés, ha a szoftveres kompozitálás az asztalkezelőben engedélyezve van. Nouveau használata estén ajánlatos a nouveau-vdpau-fw csomag feltelepítése, hogy hardveresen dekódoljon a grafikus megjelenítő nvidia chip. UBK2 alatt valamiért ez a hardveres videó dekódolás nem működik, ezért ott az nvidia-340 -es csomagot használom a xineliboutputtal truecolor módban.
-
-**vdr-xine**
-
-A xine letjátszó is használható a megjelenítéshez, ha a betöltetjük ezt a plugint, a xine-ui valamennyi skin-hez használható. _(DVB eszköz híján nem nem működik.)_
-A lejátszás, miután a vdr már fut, a xine vdr:// paranccsal lehetséges.
-A xine-ui -n a vdr gomb nem látszik az alapértelmezett skinnel, csak a xinium skinre fér rá, ott már látható és a skinből is indul a vdr, ha a gombra nyomunk.
-A videó megjelenítésének minősége a xine konfigurációjától függ. Lehet irányítani a vdr távirányítójával a vdr-t, vagy a xine menüjével. 
-
-**vdr-plugin-skindesigner**  
-
-Truecolor megjelenítőt igénylő skin beállító, mely két skin-t szállít csomagszinten. A plugin beállítójával sokféle skin tölthető le a skin gyártók és karbantarók github tárolóiból és használatra feltelepíthetők. (Többek közt a régi skinnopacity is.)
 
 **xbmc/kodi használata**
 
