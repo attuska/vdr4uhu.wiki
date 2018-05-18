@@ -58,14 +58,6 @@ _Az újak valamennyien helyettesítik a régit, leszedik feltelepülésük előt
 
 ## Egyes pluginok jelegzetességei
 
-**xbmc/kodi használata**
-
-Az xbmc/kodi részére feltelepítendő előbb a megfelelő addon (xvdr, illetve pvr-vnsi) bővítménye és ez ott aktiválandó.  
-A vdr megfelelő pluginja (**vdr-plugin-xvdr/vdr-plugin-vnsiserver**) feltelepítendő és aktiválandó.  
-A vdr működőképessége xbmc/kodi nélkül ellenőrizendő.  
-Szépen indul menüböl, hisz ott parancssorból szkript által indul az xbmc/kodi indulása előtt a -Psc és a -Pxvdr paraméterekkel indítódik előbb a vdr.  
-UHU UBK1 -től kezdve az xbmc nevét mindenütt felváltotta a kodi név.
-
 **kódolt adók vétele**
 
 Kódolt adók vételéhez előfizetéses kártya kell és ennek fogadására képes DVB eszköz!!  
