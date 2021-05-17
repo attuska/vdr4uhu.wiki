@@ -75,3 +75,50 @@ code = echo lirc > /sys/class/rc/rc0/protocols
 A **TiVii_650.lircd.conf** fájlt meg a **/etc/lirc/lircd.conf.d** alá helyezve már szépen be lehetett már tanítanom a VDR -t a lirc használatára, mikor annak konfig mappájában engedélyeztem a lirc használatát és az ottani, eddig billentyűzettel létrehozott remote.conf fájlt töröltem.
 
 Érdekes módon UHU-3 alatt az xbmc -t tudom a távirányítóval működtetni, itt RIA alatt viszont ezután sem.
+
+**UBK3 és UBK4**
+
+A lirc program itt már felejtős, mert a kernelbe be lett építve a legtöbb távirányító. A /dev alatt nincs már lircx eszköz. Ellenben van a sys/class/rc alatt szimlink, ami az eszközre mutat, mely valamelyik inputra mutat, mely a távirányítóra nem reagál, alapvetően nincs engedélyezett kernel protokoll. Ezt külön kell engedélyezni.
+
+>root@attila-pc:~# ir-keytable
+Found /sys/class/rc/rc0/ (/dev/input/event17) with:
+	Name: cx23885 IR (TeVii S470)
+	Driver: cx23885, table: rc-tevii-nec
+	Supported kernel protocols: other rc-5 rc-5-sz jvc sony nec sanyo mce_kbd rc-6 sharp xmp imon
+	Enabled kernel protocols:
+	bus: 1, vendor/product: d470:9022, version: 0x0001
+	Repeat delay = 500 ms, repeat period = 125 ms
+root@attila-pc:~# 
+
+>ir-keytable -p other rc-5 rc-5-sz jvc sony nec sanyo mce_kbd rc-6 sharp xmp imon 
+
+ Ezt a parancsot célszerű rendszerinduláshoz egy systemd.service -vel lefuttatni.
+
+/usr/lib/systemd/system/tevistart.service:
+
+>[Unit]
+>
+>Description=tevii remote kernel startup
+>
+>[Service]
+>
+>Type=simple
+>
+>ExecStart=/usr/bin/teviistart
+>
+>[Install]
+>
+>WantedBy=multi-user.target
+
+/usr/bin/tevistart:
+
+>#!/bin/sh
+>
+>sleep 10
+>
+>ir-keytable -p other,rc-5,rc-5-sz,jvc,sony,nec,sanyo,mce_kbd,rc-6,sharp,xmp
+
+A sleep 10 azért kell, mert a systemd több szálon végzi a rendszer indítását és anélkül nem éled fel a kernel protokoll.
+
+A tevii kártyám távirányítója már üzemel UBK3 alatt,valamennyire, a vdr így már felismeri, noha nem minden billentyűjét képes használni, pedig az ir-keytable -t hatására valamannyi billentyűjét helyesen írja ki. 
+
