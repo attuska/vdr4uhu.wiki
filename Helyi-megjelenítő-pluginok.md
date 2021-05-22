@@ -9,7 +9,7 @@ Minimális induláshoz elegendő egy megjelenítő plugin, mi több, dvb eszköz
 Szinte mindig működik. Általában nem kell neki külön opció az ablakjának megjelenéséhez, ha megfelelő opcióját választju. A --video=xv a legbiztosabb, illetve a --video=auto.  
 _UBK2 -n nekem egyből szó nélkül kilépett, csak a "-Pxineliboutput --video=auto" hatására indult el, második indításhoz ez már nem kellett, simán elindult._  
 Temérdek beállítási lehetőséggel rendelkező gyors megjelenítő. Ha nincs hang, akkor a menüjében erre is van megoldás, kimeneti eszközként a default elég jó eredményt ad.  
-**Csak a --hud -t opcióval használható true color megjelenítőt igénylő pluginokhoz**, különben a vdr szegmetációs hibával összeomlik. _(A skinnopacity pluginnal UHU 3 esetén még így sem használható.)_ Erről egyébként hagy üzenetet a syslogban, ha a vdr log level-je legalább 3. Ez az alapértelmezett egyébként.  
+**Csak a --hud -t opcióval (UBK3 esetén elegendő a --hud) használható true color megjelenítőt igénylő pluginokhoz**, különben a vdr szegmetációs hibával összeomlik. _(A skinnopacity pluginnal UHU 3 esetén még így sem használható.)_ Erről egyébként hagy üzenetet a syslogban, ha a vdr log level-je legalább 3. Ez az alapértelmezett egyébként.  
 Ha xineliboutput megjelenítőt használunk lirc irányítással és nem szeretnénk, hogy megjelenjen az irányítás betanító üzenet az induláskor, akkor a xineliboutput beállító menüjében le kell tiltani a billentyűzet használatát, nem elég a --no-kbd a VDR konfigurációs fájljában.
 
 **vdr-softhddevice**
