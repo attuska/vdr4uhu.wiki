@@ -8,7 +8,7 @@ A hálózatnak megfelelű átviteli sebbességűnek kell lennie. A csatornalista
 ### vdr-plugin-xvdr
 _régebbi adattovábbító a kodi médialejátszó részére, melynek fejlesztése már leállt_
 ### vdr-plugin-vnsiserver
-Újabban ez az adattovábító a kodi médialejátszó számára  
-Ezzel felvértezve a VDR -t, a kodi megfelelő kiegészítővel felszerelkezve csatlakozni képes a VDR -hez, és a csatornalistája alapján a csatornákat importálni tudja, és a VDR megjelenítő felületeként TV és rádió vételre is alkalmassá válik, a kodi valamennyi előnyös (és hátrányos) tulajdonságával.
+Újabban ez az adattovábító a kodi médialejátszó számára. A kodival való együttműködéséhez fel kell telepíteni a kodi mellé a megfelelelő kiegészítőt is, melyet a kodi beállításaiban engedélyezni is kell! Ez a kiegészítő a kodi-addon-pvr-vnsi.  
+Így a kodi csatlakozni képes a VDR -hez, és a csatornalistája alapján a csatornákat importálni tudja, és a VDR megjelenítő felületeként TV és rádió vételre is alkalmassá válik, a kodi valamennyi előnyös (és hátrányos) tulajdonságával.
 
-A megfelelő csomagot feltelepítve a menüben megjelenik egy vdr-kodi programindító, mellyel ez a páros kényelmesen indítható.
+A vdr-plugin-vnsiserver feltelepítése után a menüben megjelenik egy vdr-kodi programindító, mellyel ez a páros kényelmesen indítható.
