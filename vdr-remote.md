@@ -1,5 +1,7 @@
 **vdr-remote**
 
+https://www.linuxtv.org/vdrwiki/index.php/Remote-plugin
+
 Ez a plugin kibővíti a vdr távirányítási lehetőségeit. Ha engedélyezve van, akkor a bemeneti eszközt meg kell adni a /etc/vdr/conf.d/remote.conf fájlban helyesen. Nálam ez a jó: --input=/dev/input/event13, mert ez képviseli a távirányítóm bemenetét.
 Viszont ennek az eszköznek olvashatónak kell lennie a vdr használója számára. A rendszermag hozza azt létre, alapértelmezetten root tulajjal a media csoport részére. A /usr/lib/udev/rules.d mappában lévő 50-default rules segítségével. Ebben ez a sor van: SUBSYSTEM=="input", GROUP="media"
 Ha itt a media -t átírjuk users -re, akkor a mezei vdr felhasználó máris tudja majd olvasni a gép újraindítása után, ha nem írjuk át, akkor csak a media csoport tagja tudja olvasni, ha nem vagyunk ennek a csoportnak a tagja, akkor a vdr szinte azonnal kilép. Ha tudjuk olvasni, akkor jöhet a vdr irányításának betanítása, majd a fotelből is irányíthatjuk ezentúl a vdr-t. 
